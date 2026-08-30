@@ -5,7 +5,12 @@ title: Hyprland on any distro using Nix
 
 Using Hyprland via the Nix package manager on distros that aren't NixOS is very simple.
 
-First, install Nix with your distro native package manager, be that `apt`, `pacman`, `dnf`, etc.
+The first step is to install Nix itself.
+The officially recommended way to install Nix is the [multi-user installer](https://nixos.org/download/).
+It provides better sandboxing, updates itself and uses its own libraries so your original host cannot break Nix.
+This, however, requires a distro that uses systemd.
+
+The alternative is to install Nix with your distro native package manager, be that `apt`, `pacman`, `dnf`, etc.
 The package is almost always called `nix`.
 
 For example:
@@ -14,14 +19,15 @@ For example:
 sudo pacman -S nix
 ```
 
-Then enable the daemon:
+If you installed Nix via your native package manager, you must manually enable the daemon.
+For users on a systemd distro, use this command:
 
 ```sh
 sudo systemctl enable --now nix-daemon
 ```
 
-Advanced users might want to use [Home Manager](../configuring-hyprland-with-home-manager).
-If you don't know what this is, just don't.
+Advanced users might want to use [Hjem Standalone](../configuring-hyprland-with-hjem) or [Home Manager](../configuring-hyprland-with-home-manager).
+If you don't know what those are, just don't.
 
 Before you do anything, [enable flakes](https://nixos.wiki/wiki/Flakes#Enable_flakes), by adding this to `/etc/nix/nix.conf` or `~/.config/nix/nix.conf`:
 
